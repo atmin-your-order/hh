@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iky</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #c0c0c0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 24px;
+            position: relative;
+        }
+
+        .content {
+            max-width: 720px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 200;
+            letter-spacing: -0.03em;
+            color: #e8e8e8;
+            margin-bottom: 8px;
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: #555;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        p {
+            font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+            margin-bottom: 22px;
+            font-weight: 300;
+            color: #a0a0a0;
+        }
+
+        .highlight {
+            color: #e0e0e0;
+            font-weight: 400;
+        }
+
+        .muted {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .gamble {
+            font-style: italic;
+            color: #b0b0b0;
+            text-align: center;
+            font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+            line-height: 2;
+            margin: 40px 0;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 32px;
+            margin: 40px 0 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .countdown-item {
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .countdown-number {
+            font-size: clamp(2.8rem, 5vw, 4rem);
+            font-weight: 150;
+            color: #e8e8e8;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-top: 10px;
+        }
+
+        .divider {
+            width: 30px;
+            height: 1px;
+            background: #2a2a2a;
+            margin: 70px auto;
+        }
+
+        .thin-divider {
+            width: 15px;
+            height: 1px;
+            background: #333;
+            margin: 50px auto;
+        }
+
+        .pov {
+            font-style: italic;
+            color: #777;
+            text-align: center;
+            font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+            line-height: 2.2;
+            font-weight: 300;
+        }
+
+        .pov-line {
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .math-box {
+            background: #111;
+            border-left: 2px solid #333;
+            padding: 24px 28px;
+            margin: 30px 0;
+        }
+
+        .math-box p {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .math-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .final {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .final-text {
+            font-size: clamp(1.4rem, 3.2vw, 2rem);
+            color: #d0d0d0;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .name {
+            font-size: 1.1rem;
+            color: #444;
+            letter-spacing: 0.3em;
+            margin-top: 100px;
+            text-transform: uppercase;
+        }
+
+        .hint {
+            color: #555;
+            font-style: italic;
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 50px 18px;
+            }
+            .countdown {
+                gap: 20px;
+            }
+            .math-box {
+                padding: 18px 20px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+
+    <section>
+        <div class="content">
+            <div class="date">21 Juli 2026</div>
+            <h1>Iky</h1>
+            
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Hari</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Jam</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Menit</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Detik</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="content">
+            <div class="pov">
+                <span class="pov-line">Mungkin ini karma.</span>
+                <span class="pov-line">Mungkin ini hanya candaan.</span>
+                <span class="pov-line">Mungkin memang takdirku.</span>
+                <span class="pov-line">Mungkin sudah seharusnya aku dapatkan ini.</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <p>
+                Aku punya tumor ganas di jantung.
+            </p>
+            
+            <p>
+                <span class="highlight">Angiosarcoma Atrium Kanan.</span> 
+                Sarcoma — kanker dari jaringan ikat dan pembuluh darah — yang tumbuh di atrium kanan, ruang atas kanan jantung.
+            </p>
+            
+            <p class="muted">
+                Angiosarcoma adalah kanker jantung primer yang paling ganas dan paling sering ditemukan. 
+                Lokasi di atrium kanan membuatnya sulit dijangkau penuh untuk operasi. 
+                Sering kali sudah menginvasi pembuluh darah besar, perikardium, atau paru saat pertama kali ditemukan.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="content">
+            <p>
+                Ini angka-angka yang dokter kasih ke ibuku. Aku denger semuanya.
+            </p>
+            
+            <div class="math-box">
+                <p><span class="highlight">40%</span> chance of perioperative mortality</p>
+                <p>Hampir 1 dari 2 orang tidak selamat dari meja operasi.</p>
+            </div>
+            
+            <div class="math-box">
+                <p><span class="highlight">30%</span> chance of survival</p>
+                <p>Lolos hidup dari operasi, tapi belum tentu baik-baik saja.</p>
+            </div>
+            
+            <div class="math-box">
+                <p><span class="highlight">10%</span> complete resection</p>
+                <p>Cuma 1 dari 10 yang tumornya bisa diangkat total. 90% sisanya pasti ada sisa tumor yang akan tumbuh lagi.</p>
+            </div>
+            
+            <div class="math-box">
+                <p><span class="highlight">30%</span> 5-year survival rate</p>
+                <p>Dari yang survive operasi, cuma 30% yang mungkin hidup 5 tahun ke depan.</p>
+            </div>
+            
+            <div class="thin-divider"></div>
+            
+            <p class="muted">
+                Kalau dihitung dari 100 orang:
+            </p>
+            
+            <p class="muted">
+                40 mati di operasi. Dari 60 yang survive, cuma 6 orang (10%) yang tumornya bersih total. 
+                Dari 60 yang survive, cuma 18 orang (30%) yang mungkin hidup 5 tahun. 
+                Jadi <span class="highlight">chance total untuk hidup 5 tahun: sekitar 18%.</span>
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="content">
+            <p>
+                Alternatif yang sudah dibahas:
+            </p>
+            
+            <p class="muted">
+                Kemoterapi dulu untuk mengecilkan tumor — tidak bisa. Tumor resisten atau lokasinya tidak memungkinkan.
+            </p>
+            
+            <p class="muted">
+                Palliative care tanpa operasi — hanya menunda. Tumor akan terus tumbuh, ganggu fungsi jantung, sesak, pembengkakan, aritmia, hingga gagal jantung.
+            </p>
+            
+            <p>
+                <span class="highlight">Satu-satunya jalan: operasi dengan risiko tinggi dan reward rendah.</span>
+            </p>
+            
+            <div class="thin-divider"></div>
+            
+            <p class="muted">
+                Dokter juga sempat bilang keku, "Kamu pasti bisa. Kamu bakalan sembuh. Kamu boleh makan apa aja, kamu bisa melakukan apa aja."
+            </p>
+            
+            <p class="muted">
+                Tapi angka-angka di atas ngomong bahasa yang berbeda. 
+                Aku denger kedua-duanya. Aku pilih yang jujur.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="content">
+            <div class="gamble">
+                Ini mungkin yang pertama dan yang terakhir aku berjudi.
+                <br>
+                Bukan dengan uang, tetapi dengan diriku sendiri.
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="content">
+            <p>
+                Maaf kalau aku sering ngeselin.
+            </p>
+            
+            <p>
+                Maaf kalau pernah bikin kalian nangis.
+            </p>
+            
+            <p>
+                Maaf kalau kata-kataku tajam, kelewatan, atau nyakitin.
+            </p>
+            
+            <p>
+                Maaf kalau aku egois, susah ditebak, atau sering ilang tanpa kabar.
+            </p>
+            
+            <p>
+                Maaf untuk semua yang belum sempat aku perbaiki.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="content">
+            <p class="muted">
+                Operasi: <span class="highlight">21 Juli 2026</span>
+            </p>
+            
+            <p class="muted">
+                Masa pemulihan: sekitar 2 bulan (sampai sekitar 21 September 2026)
+            </p>
+            
+            <div class="thin-divider"></div>
+            
+            <p class="hint">
+                Jika nanti aku tidak terlihat di grup atau komunitas,
+                atau jika balasanku terasa berbeda,
+                maka jangan tangisi yang sudah pergi.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="content final">
+            <p class="final-text">
+                Aku sudah siap.<br>
+                Entah ke mana pun ini membawaku.
+            </p>
+            
+            <div class="name">Iky</div>
+        </div>
+    </section>
+
+    <script>
+        const targetDate = new Date('2026-07-21T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
